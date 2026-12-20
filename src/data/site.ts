@@ -19,7 +19,10 @@ export const GUIDE_URL = `https://github.com/${RELEASES_REPO}`;
  */
 export const DOWNLOAD_URL = `https://github.com/${RELEASES_REPO}/releases/latest/download/Tegasuku-arm64.dmg`;
 
-/** アプリのバージョン（package.json の version と揃える） */
+/**
+ * アプリのバージョンの控え。表示する版はビルド時に配布リポの最新リリースから読む（latestVersion.ts）。
+ * 読めなかったときだけこの値を使うので、毎回のリリースで更新する必要はない。
+ */
 export const VERSION = "0.5.0";
 
 /** 作者名 */

@@ -1,6 +1,10 @@
 ---
 import DownloadButton from "./DownloadButton.astro";
-import { VERSION, RELEASES_URL } from "../data/site";
+import { VERSION, RELEASES_REPO, RELEASES_URL } from "../data/site";
+import { latestVersion } from "../data/latestVersion";
+
+// ビルド時に配布リポの最新版を読む。読めなければ site.ts の VERSION を使う
+const version = await latestVersion(RELEASES_REPO, VERSION);
 ---
 
 <section class="relative bg-bg">
@@ -31,7 +35,7 @@ import { VERSION, RELEASES_URL } from "../data/site";
       <div class="mt-10 flex flex-col items-center gap-4">
         <DownloadButton />
         <p class="text-sm text-subtle">
-          無料・Apple Silicon (arm64) 対応 · v{VERSION}
+          無料・Apple Silicon (arm64) 対応 · v{version}
         </p>
         <a
           href={RELEASES_URL}
