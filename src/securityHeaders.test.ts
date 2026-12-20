@@ -45,7 +45,11 @@ test("CSP はインラインの script/style と外部の読み込みを許さ�
   const d = cspDirectives();
   assert.equal(d.get("default-src"), "'self'");
   assert.equal(d.get("script-src"), "'self' https://static.cloudflareinsights.com");
+  assert.equal(d.get("connect-src"), "'self' https://cloudflareinsights.com");
+  assert.equal(d.get("img-src"), "'self' data:");
   assert.equal(d.get("style-src"), "'self'");
+  assert.equal(d.get("font-src"), "'self'");
+  assert.equal(d.get("base-uri"), "'self'");
   assert.equal(d.get("object-src"), "'none'");
   assert.equal(d.get("frame-ancestors"), "'none'");
   assert.equal(d.get("form-action"), "'none'");
@@ -58,6 +62,6 @@ test("ソースにインラインの script・style・set:html を書かない�
   assert.ok(files.length > 0);
   for (const f of files) {
     const src = readFileSync(join(fileURLToPath(new URL(".", import.meta.url)), f), "utf8");
-    assert.doesNotMatch(src, /<script\b|<style\b|\sstyle=|set:html/, `${f} にインラインの script/style がある`);
+    assert.doesNotMatch(src, /<script\b|<style\b|\sstyle\s*=|set:html/i, `${f} にインラインの script/style がある`);
   }
 });
