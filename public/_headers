@@ -1,7 +1,15 @@
+# 全ページ共通のセキュリティヘッダ（tegasuku #157）。src/securityHeaders.test.ts で固定している。
+# ビルド結果にインラインの script/style は無い。外部の読み込みは、Cloudflare Pages が本番 HTML に
+# 自動で差し込む Web Analytics のビーコン（static.cloudflareinsights.com → cloudflareinsights.com へ送信）だけ。
+# Web Analytics を止めたら script-src / connect-src から cloudflareinsights を消す。
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
