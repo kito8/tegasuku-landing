@@ -1,0 +1,15 @@
+# 依存パッケージの更新 PR を Dependabot に出させる。
+# 週 1 回、npm の更新を 1 本の PR にまとめる（PR が乱立しないように）。
+# セキュリティ更新は Settings → Code security で security updates を有効にすると別途すぐ出る。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    groups:
+      npm-dependencies:
+        patterns:
+          - "*"
