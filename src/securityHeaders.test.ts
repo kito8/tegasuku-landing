@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // Cloudflare Pages の public/_headers が全ページ（/*）に付けるセキュリティヘッダを固定する（tegasuku #157）
 
@@ -56,7 +57,7 @@ test("ソースにインラインの script・style・set:html を書かない�
     .filter((f) => f.endsWith(".astro"));
   assert.ok(files.length > 0);
   for (const f of files) {
-    const src = readFileSync(join(new URL(".", import.meta.url).pathname, f), "utf8");
+    const src = readFileSync(join(fileURLToPath(new URL(".", import.meta.url)), f), "utf8");
     assert.doesNotMatch(src, /<script\b|<style\b|\sstyle=|set:html/, `${f} にインラインの script/style がある`);
   }
 });
