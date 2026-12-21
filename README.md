@@ -40,8 +40,6 @@ public/
 └── icon.png / apple-touch-icon.png / favicon.ico / og-image.png
 ```
 
-スクリーンショットに写るセッション名・スライドは、架空のもの（「A社 会社説明会」など）にする。実際の予定や社名が読める画像は載せない。
-
 ### `src/data/site.ts` について
 
 公開 URL・DL URL・バージョンはすべてこのファイルに集約している。各コンポーネントはここから import する。`astro.config.mjs` の `site` もこの `SITE_URL` を参照するので、ドメイン変更時の修正は 1 箇所で足りる。
