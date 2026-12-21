@@ -2,7 +2,7 @@
 
 macOS アプリ **[tegasuku](https://github.com/kito8/tegasuku-releases)** のダウンロード LP。
 
-tegasuku は Zoom・Teams の説明会で共有されるスライドが切り替わった瞬間を自動でキャプチャし、PDF にまとめる Mac アプリ。画像は端末内（`~/Documents/ZoomCapture/`）にのみ保存され、外部送信は一切ない。アプリ本体のソースは非公開で、配布は [tegasuku-releases](https://github.com/kito8/tegasuku-releases) の Releases から行う。
+tegasuku は Zoom・Teams の説明会で共有されるスライドが切り替わった瞬間を自動でキャプチャし、PDF にまとめる Mac アプリ。画像は端末内（`~/Documents/Tegasuku/`）にのみ保存され、外部送信は一切ない。アプリ本体のソースは非公開で、配布は [tegasuku-releases](https://github.com/kito8/tegasuku-releases) の Releases から行う。
 
 このリポジトリは LP のみを含む（アプリのコードは入っていない）。
 
@@ -33,12 +33,14 @@ src/
 ├── components/           # Hero / ProblemSolution / Features / HowItWorks /
 │                         # Screenshots / Requirements / Faq / Footer / DownloadButton
 ├── data/site.ts          # DL URL・バージョン・サイトメタの単一ソース
+├── assets/screenshots/   # sessions.png / roi.png / capture-pdf.png（Astro の画像最適化を通す）
 └── styles/global.css     # Tailwind v4 の @theme トークン
 public/
 ├── _headers              # Cloudflare Pages のセキュリティ／キャッシュヘッダ
-├── icon.png / apple-touch-icon.png / favicon.ico / og-image.png
-└── screenshots/          # roi.png / capture.png / manage-pdf.png
+└── icon.png / apple-touch-icon.png / favicon.ico / og-image.png
 ```
+
+スクリーンショットに写るセッション名・スライドは、架空のもの（「A社 会社説明会」など）にする。実際の予定や社名が読める画像は載せない。
 
 ### `src/data/site.ts` について
 
@@ -62,3 +64,9 @@ Cloudflare Pages の Git 連携。`main` への push でビルドとデプロイ
 | `NODE_VERSION` | `22` |
 
 `wrangler.toml` の `pages_build_output_dir` も `dist` を指している。
+
+### アクセス解析
+
+Cloudflare Pages の Web Analytics を使っている。ビーコン（`static.cloudflareinsights.com/beacon.min.js`）はソースには無く、Pages が本番の HTML に自動で差し込む。Cookie を使わず、送るのはページの表示回数などの集計用の情報だけ。アプリ（tegasuku）本体は外部に何も送らないので、この LP の解析とは別の話になる。
+
+Web Analytics を止めたら、`public/_headers` の CSP の `script-src` / `connect-src` から cloudflareinsights を消し、`src/securityHeaders.test.ts` も合わせる。
