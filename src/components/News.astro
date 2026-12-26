@@ -1,0 +1,48 @@
+---
+import { NEWS, displayDate } from "../data/news";
+
+/** トップに出す件数。全件は /news に載せる */
+const LATEST_COUNT = 3;
+const latest = NEWS.slice(0, LATEST_COUNT);
+---
+
+<section class="border-t border-line bg-bg">
+  <div class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 class="text-xl font-bold tracking-tight text-ink">お知らせ</h2>
+      <a
+        href="/news/"
+        class="shrink-0 text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+      >
+        お知らせ一覧 →
+      </a>
+    </div>
+    <ul class="mt-6 divide-y divide-line border-y border-line">
+      {
+        latest.map((n) => (
+          <li>
+            <a
+              href={`/news/#${n.id}`}
+              class="group flex flex-col gap-1 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:flex-row sm:gap-6"
+            >
+              <time
+                datetime={n.date}
+                class="shrink-0 font-mono text-sm leading-6 text-subtle"
+              >
+                {displayDate(n.date)}
+              </time>
+              <span class="min-w-0">
+                <span class="block font-semibold leading-6 text-ink group-hover:text-accent">
+                  {n.title}
+                </span>
+                <span class="mt-1 block text-sm leading-relaxed text-subtle">
+                  {n.summary}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

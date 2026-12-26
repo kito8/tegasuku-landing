@@ -28,11 +28,13 @@ npm run preview  # ビルド結果を確認
 
 ```
 src/
-├── pages/index.astro     # 単一ページ。各セクションを縦に並べるだけ
+├── pages/index.astro     # トップ。各セクションを縦に並べるだけ
+├── pages/news.astro      # お知らせ一覧（/news/）
 ├── layouts/BaseLayout.astro
-├── components/           # Hero / ProblemSolution / Features / HowItWorks /
+├── components/           # Hero / News / ProblemSolution / Features / HowItWorks /
 │                         # Screenshots / Requirements / Faq / Footer / DownloadButton
 ├── data/site.ts          # DL URL・バージョン・サイトメタの単一ソース
+├── data/news.ts          # お知らせの本文。新しい版を出したら先頭に足す（トップの最新 3 件と /news/ に出る）
 ├── assets/screenshots/   # sessions.png / roi.png / capture-pdf.png（Astro の画像最適化を通す）
 └── styles/global.css     # Tailwind v4 の @theme トークン
 public/
