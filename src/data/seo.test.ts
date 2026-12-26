@@ -24,3 +24,8 @@ test("robotsTxt: 全体を許可し、サイトマップの場所を示す", () 
     "User-agent: *\nAllow: /\n\nSitemap: https://example.com/sitemap.xml\n",
   );
 });
+
+test("sitemapXml: URL の & を XML 用にエスケープする", () => {
+  const xml = sitemapXml("https://example.com", ["/terms&conditions/"]);
+  assert.match(xml, /<loc>https:\/\/example\.com\/terms&amp;conditions\/<\/loc>/);
+});

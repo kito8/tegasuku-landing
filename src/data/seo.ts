@@ -12,7 +12,9 @@ export function pagePaths(files: string[]): string[] {
 }
 
 export function sitemapXml(siteUrl: string, paths: string[]): string {
-  const urls = paths.map((p) => `  <url><loc>${new URL(p, siteUrl).href}</loc></url>`).join("\n");
+  // < > は URL がパーセント符号化するので、XML として直す必要があるのは & だけ
+  const loc = (p: string) => new URL(p, siteUrl).href.replaceAll("&", "&amp;");
+  const urls = paths.map((p) => `  <url><loc>${loc(p)}</loc></url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
