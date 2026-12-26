@@ -9,9 +9,11 @@ import Screenshots from "../components/Screenshots.astro";
 import Requirements from "../components/Requirements.astro";
 import Faq from "../components/Faq.astro";
 import Footer from "../components/Footer.astro";
+import StructuredData from "../components/StructuredData.astro";
+import { HOME_TITLE } from "../data/site";
 ---
 
-<BaseLayout>
+<BaseLayout title={HOME_TITLE}>
   <main>
     <Hero />
     <News />
@@ -23,4 +25,5 @@ import Footer from "../components/Footer.astro";
     <Faq />
   </main>
   <Footer />
+  <StructuredData />
 </BaseLayout>

@@ -45,6 +45,9 @@ export const SITE_NAME = "tegasuku";
  */
 export const SITE_URL = "https://tegasuku.pages.dev";
 
+/** トップページのタイトル。検索されやすい言葉を入れる（表示は「〜 — tegasuku」） */
+export const HOME_TITLE = "Zoom・Teamsのスライドを自動キャプチャするMacアプリ";
+
 /** meta description / OGP description */
 export const SITE_DESCRIPTION =
   "Zoom・Teams の説明会で共有されるスライドを、切り替わった瞬間に自動でキャプチャ。クラウド送信なし、完全ローカルで完結するMacアプリ。";

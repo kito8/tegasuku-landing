@@ -1,0 +1,38 @@
+---
+/*
+ * 検索エンジン向けの構造化データ（schema.org）。画面には何も出ない。
+ * JSON-LD はインラインの script タグが要り、securityHeaders.test.ts の禁止に触れるので microdata で書く。
+ */
+import {
+  AUTHOR,
+  DOWNLOAD_URL,
+  OG_IMAGE,
+  RELEASE_READY,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "../data/site";
+
+const siteUrl = new URL("/", SITE_URL).href;
+---
+
+<div hidden itemscope itemtype="https://schema.org/WebSite">
+  <meta itemprop="name" content={SITE_NAME} />
+  <link itemprop="url" href={siteUrl} />
+</div>
+<div hidden itemscope itemtype="https://schema.org/SoftwareApplication">
+  <meta itemprop="name" content={SITE_NAME} />
+  <meta itemprop="description" content={SITE_DESCRIPTION} />
+  <link itemprop="url" href={siteUrl} />
+  <link itemprop="image" href={new URL(OG_IMAGE, SITE_URL).href} />
+  <meta itemprop="applicationCategory" content="UtilitiesApplication" />
+  <meta itemprop="operatingSystem" content="macOS" />
+  {RELEASE_READY && <link itemprop="downloadUrl" href={DOWNLOAD_URL} />}
+  <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+    <meta itemprop="name" content={AUTHOR} />
+  </div>
+  <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+    <meta itemprop="price" content="0" />
+    <meta itemprop="priceCurrency" content="JPY" />
+  </div>
+</div>

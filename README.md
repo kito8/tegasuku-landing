@@ -32,7 +32,10 @@ src/
 ├── pages/news.astro      # お知らせ一覧（/news/）
 ├── layouts/BaseLayout.astro
 ├── components/           # Hero / News / ProblemSolution / Features / HowItWorks /
-│                         # Screenshots / Requirements / Faq / Footer / DownloadButton
+│                         # Screenshots / Requirements / Faq / Footer / DownloadButton /
+│                         # StructuredData（検索エンジン向け・画面には出ない）
+├── pages/sitemap.xml.ts  # サイトマップ（ページを足すと自動で載る。動的ルートは除く）
+├── pages/robots.txt.ts   # robots.txt
 ├── data/site.ts          # DL URL・バージョン・サイトメタの単一ソース
 ├── data/news.ts          # お知らせの本文。新しい版を出したら先頭に足す（トップの最新 3 件と /news/ に出る）
 ├── assets/screenshots/   # sessions.png / roi.png / capture-pdf.png（Astro の画像最適化を通す）
