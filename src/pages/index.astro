@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import News from "../components/News.astro";
 import ProblemSolution from "../components/ProblemSolution.astro";
 import Features from "../components/Features.astro";
 import HowItWorks from "../components/HowItWorks.astro";
@@ -15,6 +16,7 @@ import { HOME_TITLE } from "../data/site";
 <BaseLayout title={HOME_TITLE}>
   <main>
     <Hero />
+    <News />
     <ProblemSolution />
     <Features />
     <HowItWorks />

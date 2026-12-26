@@ -21,7 +21,13 @@ const YEAR = "2026";
       <span class="font-semibold text-ink">{SITE_NAME}</span>
       <span>© {YEAR} {AUTHOR}</span>
     </div>
-    <nav>
+    <nav class="flex gap-6">
+      <a
+        href="/news/"
+        class="font-medium text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-alt"
+      >
+        お知らせ
+      </a>
       <a
         href={RELEASES_URL}
         class="font-medium text-ink underline-offset-4 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-alt"
