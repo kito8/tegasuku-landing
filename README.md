@@ -31,7 +31,10 @@ src/
 ├── pages/index.astro     # 単一ページ。各セクションを縦に並べるだけ
 ├── layouts/BaseLayout.astro
 ├── components/           # Hero / ProblemSolution / Features / HowItWorks /
-│                         # Screenshots / Requirements / Faq / Footer / DownloadButton
+│                         # Screenshots / Requirements / Faq / Footer / DownloadButton /
+│                         # StructuredData（検索エンジン向け・画面には出ない）
+├── pages/sitemap.xml.ts  # サイトマップ（ページを足すと自動で載る。動的ルートは除く）
+├── pages/robots.txt.ts   # robots.txt
 ├── data/site.ts          # DL URL・バージョン・サイトメタの単一ソース
 ├── assets/screenshots/   # sessions.png / roi.png / capture-pdf.png（Astro の画像最適化を通す）
 └── styles/global.css     # Tailwind v4 の @theme トークン
